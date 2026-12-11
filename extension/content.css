@@ -1,0 +1,298 @@
+/* JSONPrettier — strictly scoped under html.jp-active and #json-prettier-* / .jp-* */
+
+html.jp-active {
+  --jp-bg: #ffffff;
+  --jp-text: #1e293b;
+  --jp-header-bg: #f8fafc;
+  --jp-header-border: #e2e8f0;
+  --jp-control-bg: #ffffff;
+  --jp-control-border: #cbd5e1;
+  --jp-control-hover: #f1f5f9;
+  --jp-muted: #64748b;
+  --jp-error: #dc2626;
+  --jp-accent: #2563eb;
+
+  /* Data-type syntax palette (Light Mode) */
+  --jp-object-color: #b45309;
+  --jp-object-bg: rgba(180, 83, 9, 0.1);
+  --jp-key-color: #6d28d9;
+  --jp-array-color: #0e7490;
+  --jp-array-bg: rgba(14, 116, 144, 0.1);
+  --jp-string-color: #15803d;
+  --jp-number-color: #1d4ed8;
+  --jp-boolean-color: #c2410c;
+  --jp-null-color: #be185d;
+  --jp-null-bg: rgba(190, 24, 93, 0.08);
+  --jp-punct-color: #64748b;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.jp-active {
+    --jp-bg: #0f172a;
+    --jp-text: #e2e8f0;
+    --jp-header-bg: #1e293b;
+    --jp-header-border: #334155;
+    --jp-control-bg: #0f172a;
+    --jp-control-border: #475569;
+    --jp-control-hover: #334155;
+    --jp-muted: #94a3b8;
+    --jp-error: #f87171;
+    --jp-accent: #60a5fa;
+
+    /* Data-type syntax palette (Dark Mode) */
+    --jp-object-color: #fbbf24;
+    --jp-object-bg: rgba(251, 191, 36, 0.14);
+    --jp-key-color: #c4b5fd;
+    --jp-array-color: #22d3ee;
+    --jp-array-bg: rgba(34, 211, 238, 0.14);
+    --jp-string-color: #4ade80;
+    --jp-number-color: #60a5fa;
+    --jp-boolean-color: #fb923c;
+    --jp-null-color: #f472b6;
+    --jp-null-bg: rgba(244, 114, 182, 0.14);
+    --jp-punct-color: #94a3b8;
+  }
+}
+
+html.jp-active,
+html.jp-active body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--jp-bg);
+  color: var(--jp-text);
+  min-height: 100vh;
+}
+
+#json-prettier-header {
+  position: sticky;
+  top: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 8px 14px;
+  background-color: var(--jp-header-bg);
+  border-bottom: 1px solid var(--jp-header-border);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--jp-text);
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#json-prettier-header .jp-brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--jp-text);
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: var(--jp-control-bg);
+  border: 1px solid var(--jp-header-border);
+  font-size: 12px;
+}
+
+#json-prettier-header .jp-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--jp-text);
+}
+
+#json-prettier-header #jp-toggle-pretty {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+  accent-color: var(--jp-accent);
+  cursor: pointer;
+}
+
+#json-prettier-header #jp-indent-input {
+  width: 38px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--jp-control-border);
+  background-color: var(--jp-control-bg);
+  color: var(--jp-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#json-prettier-header #jp-indent-input:focus {
+  outline: 2px solid var(--jp-accent);
+  outline-offset: 1px;
+}
+
+#json-prettier-header .jp-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#json-prettier-header .jp-btn {
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--jp-control-border);
+  background-color: var(--jp-control-bg);
+  color: var(--jp-text);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#json-prettier-header .jp-btn:hover:not(:disabled) {
+  background-color: var(--jp-control-hover);
+}
+
+#json-prettier-header .jp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#json-prettier-header #jp-status {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--jp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#json-prettier-header #jp-status.jp-status-error {
+  color: var(--jp-error);
+  font-weight: 500;
+}
+
+#json-prettier-root,
+#json-prettier-raw {
+  margin: 0;
+  padding: 16px 20px 32px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  tab-size: 4;
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--jp-text);
+  background-color: var(--jp-bg);
+}
+
+#json-prettier-raw {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#json-prettier-root[hidden],
+#json-prettier-raw[hidden] {
+  display: none;
+}
+
+/* Syntax tokens */
+#json-prettier-root .jp-brace-object {
+  color: var(--jp-object-color);
+  font-weight: 700;
+}
+
+#json-prettier-root .jp-key {
+  color: var(--jp-key-color);
+}
+
+#json-prettier-root .jp-bracket-array {
+  color: var(--jp-array-color);
+  font-weight: 700;
+}
+
+#json-prettier-root .jp-string {
+  color: var(--jp-string-color);
+}
+
+#json-prettier-root .jp-number {
+  color: var(--jp-number-color);
+  font-variant-numeric: tabular-nums;
+}
+
+#json-prettier-root .jp-boolean {
+  color: var(--jp-boolean-color);
+  font-weight: 600;
+}
+
+#json-prettier-root .jp-null {
+  color: var(--jp-null-color);
+  font-style: italic;
+  background-color: var(--jp-null-bg);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+#json-prettier-root .jp-punct {
+  color: var(--jp-punct-color);
+}
+
+/* Collapsible collections — pseudo-elements ensure copy/paste remains pure JSON */
+#json-prettier-root .jp-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: -14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--jp-muted);
+  cursor: pointer;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#json-prettier-root .jp-toggle::before {
+  content: "\25BE";
+  font-size: 11px;
+  line-height: 1;
+}
+
+#json-prettier-root .jp-collection.jp-collapsed > .jp-toggle::before {
+  content: "\25B8";
+}
+
+#json-prettier-root .jp-toggle:hover {
+  color: var(--jp-text);
+}
+
+#json-prettier-root .jp-summary {
+  display: none;
+  margin: 0 4px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#json-prettier-root .jp-summary-object {
+  color: var(--jp-object-color);
+  background-color: var(--jp-object-bg);
+}
+
+#json-prettier-root .jp-summary-array {
+  color: var(--jp-array-color);
+  background-color: var(--jp-array-bg);
+}
+
+#json-prettier-root .jp-collection.jp-collapsed > .jp-children {
+  display: none;
+}
+
+#json-prettier-root .jp-collection.jp-collapsed > .jp-summary {
+  display: inline-block;
+}
+
+#json-prettier-root .jp-collection.jp-collapsed > .jp-summary::after {
+  content: attr(data-summary);
+}
